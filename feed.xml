@@ -7,6 +7,13 @@
   <language>en</language>
   <atom:link href="https://reptalica.netlify.app/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>I Asked Viettel’s VAI for the Multiplication Table. It Gave Me a Gambling URL.</title>
+    <link>https://reptalica.netlify.app/blog/vai-1-3-benchmark.html</link>
+    <guid>https://reptalica.netlify.app/blog/vai-1-3-benchmark.html</guid>
+    <pubDate>Fri, 18 Dec 2026 00:00:00 +0000</pubDate>
+    <description>Three days testing VAI-1.3, from a broken multiplication table to a missing buffalo in Nghệ An. What changed when I set frequency_penalty to zero?</description>
+  </item>
+  <item>
     <title>You&#x27;ve Never Heard of the Company That Made Your Phone</title>
     <link>https://reptalica.netlify.app/blog/phone-supply-chain.html</link>
     <guid>https://reptalica.netlify.app/blog/phone-supply-chain.html</guid>
