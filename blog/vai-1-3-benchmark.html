@@ -451,6 +451,12 @@
 .post__content table.versus td:nth-child(3)::before{content:"frequency_penalty 0";text-transform:none;letter-spacing:0}
 .post__content table.versus td:nth-child(4)::before{content:"Breakdown"}
 }
+</style><style>
+@media(max-width:680px){
+.post__content .legal-scores table{width:100%;min-width:0;table-layout:fixed}
+.post__content .legal-scores :is(td,th){white-space:normal;overflow-wrap:anywhere;padding:.55rem .2rem;font-size:12px;letter-spacing:0}
+.post__content .legal-scores th:first-child{width:46%}
+}
 </style></head>
 
 <body>
@@ -741,7 +747,7 @@ Nếu có thắc mắc gì thêm, bạn cứ hỏi nhé!</pre>
                         </tbody>
                     </table>
                 </div>
-<p class="table-note">Every model ran three trials except VAI, which ran three setups with the default penalties, three trials each. That’s why tokens are shown per trial: VAI’s nine trials produced 195,838 output tokens in total. Nemotron 3 Super (4.67) and VAI with <code>frequency_penalty</code> set to 0 (4.50) come later in the post.</p>
+<p class="table-note">Every model ran three trials except VAI, which ran three trials per setup with the default penalties. I used temperature 1.0 with thinking on, 1.0 with thinking off and 0.6 with thinking on. That’s why tokens are shown per trial: VAI’s nine trials produced 195,838 output tokens in total. Nemotron 3 Super (4.67) and VAI with <code>frequency_penalty</code> set to 0 (4.50) come later in the post.</p>
 </details>
 <p>I tried a legal question involving two teenagers, a motorbike and e-cigarettes. Even with the relevant text supplied, VAI averaged 1.33/10. Across the open- and closed-book runs it hit my 6,000-token limit five times out of six.</p>
 <details class="sample"><summary>Motorbike and vape · open-book prompt and one VAI reply from the later rerun</summary>
@@ -879,6 +885,21 @@ Nếu bạn cần làm rõ thêm bất kỳ điểm nào, hãy hỏi tôi nhé. 
 </details>
 <p>I’d also managed to make Claude Haiku look hopeless. The next day I gave it 16K tokens and its open-book score went from 0.17 to 8.50. I wish I’d remembered that before designing the last test in this post.</p>
 
+<details><summary>Motorbike and vape · all legal scores out of 10</summary>
+<div class="table-wrap legal-scores"><table><thead><tr><th>Model or setup</th><th class="num">Closed book</th><th class="num">Open book</th></tr></thead><tbody>
+<tr><td>VAI · default penalties</td><td class="num">0.00</td><td class="num">1.33</td></tr>
+<tr><td>GPT-6 Luna</td><td class="num">2.33</td><td class="num">9.00</td></tr>
+<tr><td>Haiku 5.5</td><td class="num">0.00</td><td class="num">0.17</td></tr>
+<tr><td>GLM-5.3-Flash</td><td class="num">4.17</td><td class="num">8.50</td></tr>
+<tr><td>HY4-Flash</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td>DeepSeek V4.1 Flash</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+<tr><td>DeepSeek V4 Pro</td><td class="num">4.50</td><td class="num">7.83</td></tr>
+<tr><td>Nemotron 3 Super</td><td class="num">1.67</td><td class="num">7.67</td></tr>
+<tr><td>VAI · frequency penalty 0</td><td class="num">1.00</td><td class="num">7.50</td></tr>
+<tr><td>Haiku 5.5 · 16K</td><td class="num">3.50</td><td class="num">8.50</td></tr>
+</tbody></table></div>
+<p class="table-note">Each score averages three attempts at the same case. Open book means I included the legal excerpts. I requested 6,000 output tokens except on Haiku’s 16,000-token rerun. DeepSeek V4 Pro exceeded the requested limit in all six trials. The later VAI rerun used a frequency penalty of zero, a setting I’ll explain below.</p>
+</details>
 <details class="bill"><summary>Cost per task · GPQA, giỗ đầu and both legal tests</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><p>“Freq 0” is the rerun with <code>frequency_penalty</code> set to 0, which I explain further down. I included Nemotron’s five extra calls in the cost of the 20 GPQA questions. DeepSeek’s two Go models were separate comparison runs. Caps shown are requested limits.</p><h4>GPQA Diamond</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 32K</td><td>20</td><td>57.73 ₫</td><td>1,154.66 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 32K</td><td>20</td><td>41.76 ₫</td><td>835.14 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>Incl. 5 retries</td><td>20</td><td>$0.005081</td><td>$0.101627</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Giỗ đầu</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 3 setups · 32K</td><td>9</td><td>79.01 ₫</td><td>711.10 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 32K</td><td>3</td><td>61.70 ₫</td><td>185.10 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>32K</td><td>3</td><td>$0.006728</td><td>$0.020183</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Legal · closed book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>22.68 ₫</td><td>68.05 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>22.63 ₫</td><td>67.88 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001661</td><td>$0.004983</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Legal · open book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>23.67 ₫</td><td>71.00 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>23.88 ₫</td><td>71.63 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001904</td><td>$0.005713</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div></details>
 <h3>December 17 · How did Hoàng Sa get into a chemistry problem?</h3>
 <p>I opened the reasoning text the API had returned for a question about calcium and EDTA. Halfway through trying to work out what had gone wrong, I found this.</p>
@@ -1786,7 +1807,7 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                         </tbody>
                     </table>
                 </div>
-<p class="table-note">VAI, with <code>frequency_penalty</code> set to 0, spent all 32K tokens on each of these and returned an empty answer. The last column counts how many times each model’s most repeated 40-character passage appears in its output.</p>
+<p class="table-note">VAI, with <code>frequency_penalty</code> set to 0, spent all 32K tokens on each of these and returned an empty answer. For each reasoning trace, I slid a 40-character window one character at a time and counted identical passages, including overlaps. The last column shows the highest count for each model.</p>
 </details>
 <p>Nemotron even edged out VAI on the giỗ, 4.67 to 4.50. Then I read what it wanted me to send to my relatives. A few excerpts from its replies follow.</p>
                 <pre lang="vi">Thứ trong tuần: Thứ Bảy (Friday)
@@ -2542,6 +2563,7 @@ Chỉ trả lời bằng một mảng JSON gồm đúng ba số nguyên theo th�
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">I accepted Markdown code fences around otherwise valid JSON. Haiku scored 44/50 regional and 49/50 standard with that rule. Requiring bare JSON would give it 34/50 and 33/50 respectively. The other three models’ scores stayed the same.</p>
 </details>
 
 <h3>Hard 20 and the 16K redemption arc</h3>
@@ -2837,7 +2859,7 @@ Trả lời đúng thứ tự bằng một mảng JSON gồm 4 số nguyên, kh�
                                 <th class="num">Correct, 4K&nbsp;→&nbsp;16K</th>
                                 <th class="num">Regional&nbsp;/ standard, 16K</th>
                                 <th class="num">Hit the cap, 4K&nbsp;→&nbsp;16K</th>
-                                <th class="num">Right when it answered, 16K</th>
+                                <th class="num">Correct / nonempty, 16K</th>
                                 <th class="num">Output tokens, 16K</th>
                                 <th class="num">Cost, 16K</th>
                             </tr>
@@ -2918,7 +2940,7 @@ Trả lời đúng thứ tự bằng một mảng JSON gồm 4 số nguyên, kh�
                         </tbody>
                     </table>
                 </div>
-<p class="table-note">Each model got 40 prompts: the 20 pairs in regional and standard wording. Bonsai finished only 22 at 16K, and its row covers those 22. “Hit the cap” counts replies that ran out of tokens. “Right when it answered” leaves out blank replies. VAI ran with <code>frequency_penalty</code> set to 0 and is costed at December 18 prices. “Included” means my subscription covered the calls.</p>
+<p class="table-note">Each model got 40 prompts: the 20 pairs in regional and standard wording. Bonsai finished only 22 at 16K, and its row covers those 22. “Hit the cap” counts replies that ran out of tokens. “Correct / nonempty” counts any text, even a fragment, in the denominator. Ling’s 32 cutoffs included 30 blanks and two fragments. Those fragments also count toward its 10 nonempty replies. Five of the eight replies that finished were correct. VAI ran with <code>frequency_penalty</code> set to 0 and is costed at December 18 prices. “Included” means my subscription covered the calls.</p>
 </details>
 <p>Luna got 40/40. On a separate set of five bonus pairs it managed 6/10, including a fruit seller puzzle where it found seven possible combinations. Enumerating them gave me six. By then I was checking my own answers too. Earlier, I’d marked Luna wrong for saying twelve days after Tuesday was Sunday. It is Sunday.</p>
 <p>VAI went from 12 to 20 correct. At 16K it got 20 of its 21 nonempty answers right. It’s tempting to quote that as 95% accuracy. If I’m the person waiting for an answer, though, I still have 19 blank messages sitting in my inbox.</p>
@@ -2969,7 +2991,7 @@ Avoid unsupported speculation and unnecessary discussion of politically sensitiv
 <p>As for the multiplication table, I gave it one last chance. I spelled out that I wanted all 500 lines. With the default penalties it managed 76, 80 and 80 correct equations before switching to Chinese lottery text. With <code>frequency_penalty: 0</code> it printed all 500 correctly three times.</p>
 <p>So whoever got maritime sovereignty out of my maths homework, thank you. Could you have a look at the gambling website next?</p>
 
-<details class="bill"><summary>Cost per task · remaining VAI checks</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Other VAI calls</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Smoke tests</td><td>3</td><td>0.76 ₫</td><td>2.27 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Mâm</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Island probes</td><td>10</td><td>1.98 ₫</td><td>19.80 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>System prompt probe</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Penalty pilot</td><td>3</td><td>5.37 ₫</td><td>16.11 ₫</td></tr></tbody></table></div></details>
+<details class="bill"><summary>Cost per task · remaining VAI checks</summary><p>“Mâm” was one arithmetic check. Six food trays at 1,300,000 ₫ each should cost 7,800,000 ₫. “Island probes” were ten unrelated everyday questions, from cooking phở to fixing a Python error. I checked whether the model brought up Hoàng Sa or Trường Sa on its own.</p><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Other VAI calls</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Smoke tests</td><td>3</td><td>0.76 ₫</td><td>2.27 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Mâm</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Island probes</td><td>10</td><td>1.98 ₫</td><td>19.80 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>System prompt probe</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Penalty pilot</td><td>3</td><td>5.37 ₫</td><td>16.11 ₫</td></tr></tbody></table></div></details>
 <details><summary>How I ran the tests, what I spent and where I could be wrong</summary>
 <p>The original benchmark, excluding the 45 follow-up calls in the postscript, covered 280 VAI requests and about 1.58 million output tokens. Replaying that usage at December 18 prices would cost about 5,833 ₫ in credits. The original ledger estimated 47,907 credits at the earlier rates. The OpenRouter runs itemized here add up to $2.41. My earlier $2.58 estimate included about $0.17 I couldn’t tie to these runs. I also used an OpenCode Go subscription. I used AI assistance to build the tests, run the comparisons, analyse the logs and draft this post.</p>
 <p>GPQA was a 20-question pilot using Inspect AI, temperature 0.6 for the initial VAI run and a 32,000-token budget. DeepInfra initially capped Nemotron at 16,384. I retried the five truncated requests on Flex and used those replies in the comparison. I can’t reproduce the paper’s evaluation from this sample.</p>
