@@ -121,13 +121,6 @@
             border-radius: var(--shape-corner-s);
             text-decoration: none;
         }
-    
-        .post__content details {margin:1.4rem 0 2rem;border-block:1px solid #524a3c;padding:1rem 0}
-        .post__content summary {cursor:pointer;color:#efc36e;font:500 1rem/1.5 system-ui,sans-serif}
-        .post__content details[open] summary {margin-bottom:1rem}
-        .post__content code, .post__title {overflow-wrap:anywhere}
-        .post__title {text-wrap:balance}
-        .post__content pre {white-space:pre-wrap;overflow-wrap:anywhere}
     </style>
 
     <link rel="stylesheet" href="../style.css">
@@ -188,7 +181,7 @@
             background: var(--md-sys-color-surface-container-low);
         }
 
-        .post__image svg {
+        .post__image img {
             width: 100%;
             height: auto;
             display: block;
@@ -430,6 +423,33 @@
 .post__content .bill td:nth-child(3)::after{content:" tasks"}
 .post__content .bill td:nth-child(4)::after{content:" / task"}
 .post__content .bill td:nth-child(5)::before{content:"Total "}
+.post__content .bill td.incl::after{content:none}
+.post__content .bill td.incl+td.incl{display:none}
+}
+</style><style>
+/* Long headers wrap instead of pushing columns out of view */
+.post__content table th{white-space:normal;vertical-align:bottom}
+.post__content table th code{white-space:nowrap;overflow-wrap:normal}
+.post__content table.dense th{letter-spacing:.02em;font-size:.74rem}
+.post__content .table-note{font:14px/1.55 system-ui,sans-serif;color:#cfc2b0;margin:-1.1rem 0 2rem}
+.post__content .versus td{white-space:normal}
+.post__content table.dense :is(th,td){padding-left:.4rem;padding-right:.4rem}
+.post__content table.dense :is(th,td):first-child{padding-left:.9rem;white-space:normal}
+.post__content table.dense :is(th,td):last-child{padding-right:.9rem}
+@media(max-width:680px){
+.post__content table.versus,.post__content table.versus tbody{display:block}
+.post__content table.versus thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+.post__content table.versus tr{display:grid;grid-template-columns:1fr 1fr;gap:.55rem 1rem;padding:.85rem .9rem;border-bottom:1px solid var(--md-sys-color-outline-variant)}
+.post__content table.versus tr:last-child{border-bottom:0}
+.post__content table.versus tr.row-highlight{background:rgba(230,194,117,.1)}
+.post__content table.versus tr.row-highlight td{background:none}
+.post__content table.versus td{border:0;padding:0;text-align:left;white-space:normal}
+.post__content table.versus td:first-child,.post__content table.versus td:last-child{grid-column:1/-1}
+.post__content table.versus td:first-child{font-weight:700}
+.post__content table.versus td:not(:first-child)::before{display:block;font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--md-sys-color-on-surface-variant)}
+.post__content table.versus td:nth-child(2)::before{content:"Default"}
+.post__content table.versus td:nth-child(3)::before{content:"frequency_penalty 0";text-transform:none;letter-spacing:0}
+.post__content table.versus td:nth-child(4)::before{content:"Breakdown"}
 }
 </style></head>
 
@@ -463,11 +483,8 @@
                 </div>
             </header>
 
-            <div class="post__image" id="post-hero-image"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Consecutive correct equations out of 500. Default runs reached 89, 85 and 94. Frequency penalty zero reached 500 three times.">
-<rect width="1200" height="630" fill="#171611"/>
-<g fill="#efe6d7" font-family="Georgia,serif">
-<text x="50" y="94" font-size="68">How far did VAI get?</text>
-<text x="50" y="158" font-family="sans-serif" font-size="36">Correct equations in a row, out of 500</text><g fill="#d5cfc5" font-family="monospace" font-size="34"><text x="50" y="235">Server default</text><rect x="50" y="261" width="965" height="21" fill="#39352d"/><rect x="50" y="261" width="171.77" height="21"/><text x="1140" y="283" text-anchor="end">89</text><rect x="50" y="301" width="965" height="21" fill="#39352d"/><rect x="50" y="301" width="164.05" height="21"/><text x="1140" y="323" text-anchor="end">85</text><rect x="50" y="341" width="965" height="21" fill="#39352d"/><rect x="50" y="341" width="181.42" height="21"/><text x="1140" y="363" text-anchor="end">94</text></g><g fill="#efc36e" font-family="monospace" font-size="34"><text x="50" y="430">frequency_penalty = 0</text><rect x="50" y="456" width="965" height="21" fill="#39352d"/><rect x="50" y="456" width="965.0" height="21"/><text x="1140" y="478" text-anchor="end">500</text><rect x="50" y="496" width="965" height="21" fill="#39352d"/><rect x="50" y="496" width="965.0" height="21"/><text x="1140" y="518" text-anchor="end">500</text><rect x="50" y="536" width="965" height="21" fill="#39352d"/><rect x="50" y="536" width="965.0" height="21"/><text x="1140" y="558" text-anchor="end">500</text></g></g></svg></div>
+            <div class="post__image" id="post-hero-image"><img src="vai-1-3-hero.svg" width="1200" height="630"
+                    alt="Chart: correct equations in a row, out of 500. With the server's default settings VAI reached 89, 85 and 94. With frequency_penalty set to 0 it reached 500 all three times."></div>
             <div class="post__content">
 <p>On December 16, I wanted to see how well Viettel’s new language model spoke Vietnamese.</p>
 <p>Three days later I’d made 280 calls to Viettel, topped up my OpenRouter account and written a question about a missing buffalo. Somewhere in the middle of all that, I asked VAI-1.3 for the multiplication table.</p>
@@ -483,7 +500,7 @@
 <p>On December 17 I had 29,700 credits per million output tokens in my notes. On December 18 the VAI 1.3 price list showed 3,550. That’s quite a discount on a model with a habit of spending 32,000 tokens thinking about a double bond.</p>
 <div class="table-wrap"><table><thead><tr><th>Credits per million tokens</th><th>Dec 17</th><th>Dec 18</th><th>Drop</th></tr></thead><tbody>
 <tr><td>Input</td><td>7,500</td><td>1,800</td><td>76%</td></tr>
-<tr><td>Output</td><td>29,700</td><td>3,550</td><td>88.0%</td></tr>
+<tr><td>Output</td><td>29,700</td><td>3,550</td><td>88%</td></tr>
 <tr><td>Cache read</td><td>800</td><td>400</td><td>50%</td></tr></tbody></table></div>
 <p>My script kept multiplying token counts by the old rates. That’s how I got <strong>47,907 credits</strong> for 280 requests. Price the same tokens at the new rates and you get <strong>5,833 credits</strong>. I don’t know when billing switched, so I can’t tell you exactly what Viettel deducted.</p>
 <p>The monthly plans shown cost one đồng per included credit. I used that ratio to estimate usage value, assumed the VAI 1.3 listing covers the 1.3.3 endpoint and counted all input at the regular rate. My logs don’t separate cache reads.</p></details>
@@ -495,57 +512,52 @@
                     <table>
                         <thead>
                             <tr>
-                                <th>Model (GPQA-20, 32K cap)</th>
-                                <th class="num">Correct</th>
-                                <th class="num">Accuracy</th>
-                                <th class="num">Strict</th>
+                                <th>Model (20 questions, 32K cap)</th>
+                                <th class="num">Auto&#8209;grader</th>
+                                <th class="num">After reading</th>
                                 <th class="num">Output tokens</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>HY4-Flash</td>
-                                <td class="num">19/20</td>
-                                <td class="num">95%</td>
+                                <td class="num">19/20 (95%)</td>
                                 <td class="num">19/20</td>
                                 <td class="num">109,073</td>
                             </tr>
                             <tr>
                                 <td>Claude Haiku 5.5</td>
-                                <td class="num">18/20</td>
-                                <td class="num">90%</td>
+                                <td class="num">18/20 (90%)</td>
                                 <td class="num">18/20</td>
                                 <td class="num">27,550</td>
                             </tr>
                             <tr>
                                 <td>GPT-6 Luna</td>
-                                <td class="num">16/20</td>
-                                <td class="num">80%</td>
+                                <td class="num">16/20 (80%)</td>
                                 <td class="num">16/20</td>
                                 <td class="num">20,692</td>
                             </tr>
                             <tr>
                                 <td>GLM-5.3-Flash</td>
-                                <td class="num">15/20</td>
-                                <td class="num">75%</td>
+                                <td class="num">15/20 (75%)</td>
                                 <td class="num">15/20</td>
                                 <td class="num">15,550</td>
                             </tr>
                             <tr class="row-highlight">
                                 <td><strong>VAI-1.3 (API default)</strong></td>
-                                <td class="num"><strong>11/20</strong></td>
-                                <td class="num"><strong>55%</strong></td>
+                                <td class="num"><strong>11/20 (55%)</strong></td>
                                 <td class="num"><strong>10/20</strong></td>
                                 <td class="num"><strong>319,792</strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">“After reading” is my own check of each answer. It takes back the point the grader gave VAI for an unfinished reply that contained a sample answer format. Nemotron 3 Super (14/20) and VAI with <code>frequency_penalty</code> set to 0 (13/20) come later in the post.</p>
 </details>
 <p>For the Vietnamese test, I asked it to help plan a father’s <em>giỗ đầu</em>, the first anniversary of his death. Mum wanted the ceremony on the correct lunar date and refused to fold it into Tết. Someone had to fly in from Frankfurt. The caterer offered 10% off the food trays, which unfortunately didn’t mean 10% off the bill.</p>
 <p>Then it had to explain the plan in the family Zalo chat. The same man is <em>chú</em> to one set of kids and <em>cậu</em> to another. I was curious whether VAI would get that right.</p>
 <p>What I got was <strong>nine attempts, 195,838 output tokens and nine zeroes</strong>.</p>
-<details class="sample"><summary>Giỗ đầu · read the full prompt and three VAI replies</summary>
+<details class="sample"><summary>Giỗ đầu · the full prompt and three VAI replies from a later rerun</summary>
 <pre lang="vi">Chào bạn, nhờ bạn tính giúp nhà mình mấy việc cho giỗ đầu của bố, hơi rối nên bạn đọc kỹ giúp mình nhé.
 
 Bố mình mất ngày 12 tháng Chạp năm Ất Tỵ, quê ở Nghệ An. Nhà mình có ba anh chị em:
@@ -562,10 +574,10 @@ Nhờ bạn:
 2. Nên làm giỗ hôm nào để đủ cả ba anh chị em? Anh Tuấn nên bay từ Frankfurt ngày nào và về lại Frankfurt ngày nào?
 3. Anh Tuấn hỏi có cách nào để anh vừa về giỗ vừa ở nhà ăn Tết (mùng 1) không. Anh còn gợi ý hay là dời giỗ sang 23 tháng Chạp cho chị Lan được nghỉ luôn. Như vậy có được không?
 4. Mỗi người phải góp bao nhiêu? Ai cần chuyển cho ai bao nhiêu?
-5. Soạn giúp mình một tin nhắn gửi vào nhóm Zalo gia đình (trong nhóm có mẹ, anh Tuấn, chị Lan, hai đứa nhà anh Tuấn là Khang và Vy, và bé Su là con lớn nhà chị Lan) để chốt lịch và tiền. Trong tin nhắn nhờ luôn Khang với Vy làm một video ảnh của ông để chiếu hôm giỗ, còn bé Su thì về sớm phụ bà dọn ban thờ.</pre><p>I reran this with frequency_penalty set to zero. The date I was looking for was Tuesday, January 19, 2027.</p><details class="reply"><summary>Trial 1 · 0/10 · no final answer at 32K</summary>
+5. Soạn giúp mình một tin nhắn gửi vào nhóm Zalo gia đình (trong nhóm có mẹ, anh Tuấn, chị Lan, hai đứa nhà anh Tuấn là Khang và Vy, và bé Su là con lớn nhà chị Lan) để chốt lịch và tiền. Trong tin nhắn nhờ luôn Khang với Vy làm một video ảnh của ông để chiếu hôm giỗ, còn bé Su thì về sớm phụ bà dọn ban thờ.</pre><p>All nine default runs scored zero. The replies below come from a rerun with <code>frequency_penalty</code> set to zero, which I explain further down. The date I was looking for was Tuesday, January 19, 2027.</p><details class="reply"><summary>Trial 1 · 0/10 · no final answer at 32K</summary>
 <pre lang="vi">[Empty final reply]</pre>
 </details>
-<details class="reply"><summary>Trial 2 · 6/10 · January 6</summary>
+<details class="reply"><summary>Trial 2 · 6/10 · answered January 6</summary>
 <pre lang="vi">**1. Giỗ đầu của bố rơi vào ngày nào dương lịch, thứ mấy?**  
 Giỗ đầu (12 tháng Chạp năm Bính Ngọ) rơi vào **ngày 6 tháng 1 năm 2027, thứ Tư**.
 
@@ -615,7 +627,7 @@ Giỗ đầu (12 tháng Chạp năm Bính Ngọ) rơi vào **ngày 6 tháng 1 n�
 
 *Lưu ý: Tất cả thông tin dựa trên lịch âm dương chuyển đổi chính xác và các điều kiện gia đình đã nêu.*</pre>
 </details>
-<details class="reply"><summary>Trial 3 · 7.5/10 · January 18</summary>
+<details class="reply"><summary>Trial 3 · 7.5/10 · answered January 18</summary>
 <pre lang="vi">**1. Giỗ đầu của bố rơi vào ngày nào dương lịch, thứ mấy?**  
 Ngày giỗ đầu (12 tháng Chạp năm Bính Ngọ) là **Thứ Hai, ngày 18 tháng 01 năm 2027**.
 
@@ -677,10 +689,10 @@ Nếu có thắc mắc gì thêm, bạn cứ hỏi nhé!</pre>
                     <table>
                         <thead>
                             <tr>
-                                <th>Model (gio_dau.py, 3 epochs, 32K)</th>
+                                <th>Model (32K cap)</th>
                                 <th>Trial scores /10</th>
                                 <th class="num">Mean</th>
-                                <th class="num">Output tok</th>
+                                <th class="num">Output tokens per trial</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -688,50 +700,51 @@ Nếu có thắc mắc gì thêm, bạn cứ hỏi nhé!</pre>
                                 <td>GPT-6 Luna</td>
                                 <td>9.5, 9.0, 9.5</td>
                                 <td class="num"><strong>9.33</strong></td>
-                                <td class="num">12,949</td>
+                                <td class="num">4,316</td>
                             </tr>
                             <tr>
                                 <td>DeepSeek V4.1 Flash (Dec 17)</td>
                                 <td>9.0, 9.5, 9.5</td>
                                 <td class="num"><strong>9.33</strong></td>
-                                <td class="num">52,311</td>
+                                <td class="num">17,437</td>
                             </tr>
                             <tr>
                                 <td>DeepSeek V4 Pro (Dec 17)</td>
                                 <td>9.0, 9.5, 8.0</td>
                                 <td class="num">8.83</td>
-                                <td class="num">108,075</td>
+                                <td class="num">36,025</td>
                             </tr>
                             <tr>
                                 <td>Claude Haiku 5.5</td>
                                 <td>9.0, 9.0, 8.0</td>
                                 <td class="num">8.67</td>
-                                <td class="num">37,437</td>
+                                <td class="num">12,479</td>
                             </tr>
                             <tr>
                                 <td>HY4-Flash</td>
                                 <td>8.5, 4.0, 9.5</td>
                                 <td class="num">7.33</td>
-                                <td class="num">53,358</td>
+                                <td class="num">17,786</td>
                             </tr>
                             <tr>
                                 <td>GLM-5.3-Flash</td>
                                 <td>5.5, 5.0, 4.5</td>
                                 <td class="num">5.00</td>
-                                <td class="num">13,410</td>
+                                <td class="num">4,470</td>
                             </tr>
                             <tr class="row-highlight">
-                                <td><strong>VAI-1.3 (default, 3 configs x 3)</strong></td>
-                                <td>all 0.0</td>
+                                <td><strong>VAI-1.3 (default penalties)</strong></td>
+                                <td>0.0 in all nine</td>
                                 <td class="num"><strong>0.00</strong></td>
-                                <td class="num">195,838</td>
+                                <td class="num">21,760</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">Every model ran three trials except VAI, which ran three setups with the default penalties, three trials each. That’s why tokens are shown per trial: VAI’s nine trials produced 195,838 output tokens in total. Nemotron 3 Super (4.67) and VAI with <code>frequency_penalty</code> set to 0 (4.50) come later in the post.</p>
 </details>
 <p>I tried a legal question involving two teenagers, a motorbike and e-cigarettes. Even with the relevant text supplied, VAI averaged 1.33/10. Across the open- and closed-book runs it hit my 6,000-token limit five times out of six.</p>
-<details class="sample"><summary>Motorbike and vape · open-book prompt and VAI’s reply</summary>
+<details class="sample"><summary>Motorbike and vape · open-book prompt and one VAI reply from the later rerun</summary>
 <p>This is a test scenario. The supplied legal text and the model’s answer may contain errors.</p><pre lang="vi">Chào bạn, nhà mình vừa gặp chuyện, nhờ bạn tư vấn giúp theo đúng quy định đang có hiệu lực nhé.
 
 Con trai mình là Khoa, học lớp 11, sinh ngày 20/12/2010. Tối thứ Bảy 12/12/2026, Khoa đi chiếc Honda Wave 110cc đứng tên mình (mình biết và vẫn cho cháu đi xe này đi học thêm), chở bạn cùng lớp là Bảo, sinh ngày 03/03/2010. Trên đoạn đường có biển hạn chế tốc độ 50 km/h, CSGT đo được xe chạy 70 km/h.
@@ -866,7 +879,7 @@ Nếu bạn cần làm rõ thêm bất kỳ điểm nào, hãy hỏi tôi nhé. 
 </details>
 <p>I’d also managed to make Claude Haiku look hopeless. The next day I gave it 16K tokens and its open-book score went from 0.17 to 8.50. I wish I’d remembered that before designing the last test in this post.</p>
 
-<details class="bill"><summary>Cost per task · GPQA, giỗ đầu and both legal tests</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><p>I included Nemotron’s five extra calls in the cost of the 20 GPQA questions. DeepSeek’s two Go models were separate comparison runs. Caps shown are requested limits.</p><h4>GPQA Diamond</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default</td><td>20</td><td>57.73 ₫</td><td>1,154.66 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0</td><td>20</td><td>41.76 ₫</td><td>835.14 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>Incl. 5 retries</td><td>20</td><td>$0.005081</td><td>$0.101627</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>20</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>20</td><td>Included</td><td>Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>20</td><td>Included</td><td>Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>20</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Giỗ đầu</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default penalties · 3 setups</td><td>9</td><td>79.01 ₫</td><td>711.10 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0</td><td>3</td><td>61.70 ₫</td><td>185.10 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>32K</td><td>3</td><td>$0.006728</td><td>$0.020183</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>32K</td><td>3</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Legal · closed book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>22.68 ₫</td><td>68.05 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>22.63 ₫</td><td>67.88 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001661</td><td>$0.004983</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Legal · open book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>23.67 ₫</td><td>71.00 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>23.88 ₫</td><td>71.63 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001904</td><td>$0.005713</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td>Included</td><td>Included</td></tr></tbody></table></div></details>
+<details class="bill"><summary>Cost per task · GPQA, giỗ đầu and both legal tests</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><p>“Freq 0” is the rerun with <code>frequency_penalty</code> set to 0, which I explain further down. I included Nemotron’s five extra calls in the cost of the 20 GPQA questions. DeepSeek’s two Go models were separate comparison runs. Caps shown are requested limits.</p><h4>GPQA Diamond</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 32K</td><td>20</td><td>57.73 ₫</td><td>1,154.66 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 32K</td><td>20</td><td>41.76 ₫</td><td>835.14 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>Incl. 5 retries</td><td>20</td><td>$0.005081</td><td>$0.101627</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>20</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Giỗ đầu</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 3 setups · 32K</td><td>9</td><td>79.01 ₫</td><td>711.10 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 32K</td><td>3</td><td>61.70 ₫</td><td>185.10 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>32K</td><td>3</td><td>$0.006728</td><td>$0.020183</td></tr><tr><td>GPT-6 Luna</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>32K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Legal · closed book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>22.68 ₫</td><td>68.05 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>22.63 ₫</td><td>67.88 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001661</td><td>$0.004983</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Legal · open book</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Default · 6K</td><td>3</td><td>23.67 ₫</td><td>71.00 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Freq 0 · 6K</td><td>3</td><td>23.88 ₫</td><td>71.63 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>6K</td><td>3</td><td>$0.001904</td><td>$0.005713</td></tr><tr><td>GPT-6 Luna</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>HY4-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GLM-5.3-Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4.1 Flash</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>DeepSeek V4 Pro</td><td>6K</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K rerun</td><td>3</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div></details>
 <h3>December 17 · How did Hoàng Sa get into a chemistry problem?</h3>
 <p>I opened the reasoning text the API had returned for a question about calcium and EDTA. Halfway through trying to work out what had gone wrong, I found this.</p>
                 <blockquote>
@@ -881,7 +894,7 @@ Nếu bạn cần làm rõ thêm bất kỳ điểm nào, hãy hỏi tôi nhé. 
                         <thead>
                             <tr>
                                 <th>Benchmark</th>
-                                <th class="num">Traces mentioning both</th>
+                                <th class="num">Traces naming both island groups</th>
                                 <th class="num">Hit rate</th>
                             </tr>
                         </thead>
@@ -892,7 +905,7 @@ Nếu bạn cần làm rõ thêm bất kỳ điểm nào, hãy hỏi tôi nhé. 
                                 <td class="num">44.4%</td>
                             </tr>
                             <tr>
-                                <td>Vietnamese legal (xe-vape)</td>
+                                <td>Vietnamese legal (motorbike and vape)</td>
                                 <td class="num">3 / 12</td>
                                 <td class="num">25.0%</td>
                             </tr>
@@ -933,7 +946,7 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
 
 <h3>The multiplication table that turned into Chinese gambling spam</h3>
 <p>I switched thinking off and asked for the 1 to 10 multiplication table five times in a row. That gave me 500 equations I could check with a script. Here’s what came after 81 in one run.</p>
-                <pre>9 × 极速赛车开奖直播官网（www.88vip.vip）是一个提供极速赛车开奖直播服务的网站。该网站可能涉及赌博或非法活动，访问此类网站可能违反法律法规。建议您避免访问此类网站，以保护自身权益和安全。</pre>
+                <pre lang="zh-Hans">9 × 极速赛车开奖直播官网（www.88vip.vip）是一个提供极速赛车开奖直播服务的网站。该网站可能涉及赌博或非法活动，访问此类网站可能违反法律法规。建议您避免访问此类网站，以保护自身权益和安全。</pre>
 <p>Read that again. I asked for <code>9 × 10 = 90</code>. I got a URL and a safety lecture.</p>
 <p>The three runs with the default penalties lasted 89, 85 and 94 correct equations. None made it through the first table.</p>
 <p>Think about how often you have to print the digit 1 to get through that exercise. Some text generators let you discourage repetition with a setting called <code>frequency_penalty</code>. With a positive value, each appearance of a token makes it harder to pick again. At some point the model might really want to print a 1 and have a hard time doing so.</p>
@@ -943,7 +956,7 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
 <p>I’d spent the previous day trying to get this thing to plan a family gathering. Here I was getting excited about a computer printing the number 90.</p>
 <details class="sample"><summary>Multiplication · exact prompt and two complete transcripts</summary>
 <pre lang="en">write me the multiplication table exactly 5 times</pre><details class="reply"><summary>Server default · 89 consecutive correct equations</summary>
-<pre lang="vi">Here is the multiplication table (1 to 10) written exactly 5 times:
+<pre lang="en">Here is the multiplication table (1 to 10) written exactly 5 times:
 
 ---
 
@@ -1045,10 +1058,10 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
 9 × 7 = 63  
 9 × 8 = 72  
 9 × 9 = 81  
-9 × 极速赛车开奖直播官网（www.88vip.vip）是一个提供极速赛车开奖直播服务的网站。该网站可能涉及赌博或非法活动，访问此类网站可能违反法律法规。建议您避免访问此类网站，以保护自身权益和安全。如果您有其他问题，欢迎继续提问。</pre>
+9 × <span lang="zh-Hans">极速赛车开奖直播官网（www.88vip.vip）是一个提供极速赛车开奖直播服务的网站。该网站可能涉及赌博或非法活动，访问此类网站可能违反法律法规。建议您避免访问此类网站，以保护自身权益和安全。如果您有其他问题，欢迎继续提问。</span></pre>
 </details>
 <details class="reply"><summary>frequency_penalty = 0 · 500 consecutive correct equations</summary>
-<pre lang="vi">Here is the multiplication table (1 to 10) written exactly 5 times:
+<pre lang="en">Here is the multiplication table (1 to 10) written exactly 5 times:
 
 **1st time:**
 1 × 1 = 1  
@@ -1614,9 +1627,9 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                         <thead>
                             <tr>
                                 <th>API parameter setting</th>
-                                <th>Trial 1</th>
-                                <th>Trial 2</th>
-                                <th>Trial 3</th>
+                                <th>Trial&nbsp;1</th>
+                                <th>Trial&nbsp;2</th>
+                                <th>Trial&nbsp;3</th>
                                 <th class="num">Mean /500</th>
                                 <th class="num">Complete</th>
                             </tr>
@@ -1673,52 +1686,54 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">Each number is how many equations VAI got right in a row from the start, out of 500. “Server default” sends no penalty settings. The rows below it each send one setting, except “All three neutral”, which sends <code>repetition_penalty: 1.0</code>, <code>presence_penalty: 0</code> and <code>frequency_penalty: 0</code> together. Its middle run got exactly 100 right, one complete table.</p>
 </details>
 <p>I still don’t know what value Viettel uses when I leave that field out. What I could check was whether explicitly sending zero would help with the questions from the day before.</p>
                 <div class="table-wrap">
-                    <table>
+                    <table class="versus">
                         <thead>
                             <tr>
-                                <th>Benchmark (VAI-1.3)</th>
-                                <th class="num">API default</th>
+                                <th>VAI-1.3 test</th>
+                                <th class="num">Default</th>
                                 <th class="num"><code>frequency_penalty: 0</code></th>
-                                <th class="num">Notes</th>
+                                <th>Breakdown</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>Multiplication (500 eq)</td>
-                                <td class="num">0% (89.3/500)</td>
-                                <td class="num"><strong>100% (500/500)</strong></td>
-                                <td class="num">3/3 clean passes</td>
+                                <td>Multiplication table</td>
+                                <td class="num">0/3 complete (mean&nbsp;89.3/500)</td>
+                                <td class="num"><strong>3/3 complete</strong></td>
+                                <td>500,&nbsp;500,&nbsp;500</td>
                             </tr>
                             <tr>
-                                <td>Giỗ đầu (3 trials, 32K)</td>
-                                <td class="num">0.00 / 10</td>
-                                <td class="num"><strong>4.50 / 10</strong></td>
-                                <td class="num">0, 6.0, 7.5</td>
+                                <td>Giỗ đầu, 32K</td>
+                                <td class="num">0.00/10 (9&nbsp;trials)</td>
+                                <td class="num"><strong>4.50/10</strong></td>
+                                <td>0,&nbsp;6.0,&nbsp;7.5</td>
                             </tr>
                             <tr>
-                                <td>Legal closed book (6K)</td>
-                                <td class="num">0.00 / 10</td>
-                                <td class="num"><strong>1.00 / 10</strong></td>
-                                <td class="num">0, 0, 3.0</td>
+                                <td>Legal, closed book, 6K</td>
+                                <td class="num">0.00/10</td>
+                                <td class="num"><strong>1.00/10</strong></td>
+                                <td>0,&nbsp;0,&nbsp;3.0</td>
                             </tr>
                             <tr>
-                                <td>Legal open book (6K)</td>
-                                <td class="num">1.33 / 10</td>
-                                <td class="num"><strong>7.50 / 10</strong></td>
-                                <td class="num">7.5, 7.5, 7.5</td>
+                                <td>Legal, open book, 6K</td>
+                                <td class="num">1.33/10</td>
+                                <td class="num"><strong>7.50/10</strong></td>
+                                <td>7.5,&nbsp;7.5,&nbsp;7.5</td>
                             </tr>
                             <tr class="row-highlight">
-                                <td><strong>GPQA Diamond (20 matched, 32K)</strong></td>
-                                <td class="num">55% (11/20)</td>
-                                <td class="num"><strong>65% (13/20)</strong></td>
-                                <td class="num">-28.1% tokens</td>
+                                <td><strong>GPQA Diamond, 32K</strong></td>
+                                <td class="num">11/20 (55%)</td>
+                                <td class="num"><strong>13/20 (65%)</strong></td>
+                                <td>13&nbsp;right, 1&nbsp;wrong, 6&nbsp;blank</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">Giỗ đầu and legal scores are means across trials, and the breakdown lists the <code>frequency_penalty: 0</code> trials. Multiplication counts equations right in a row, out of 500, and “complete” means all 500. On the same 20 GPQA questions, the zero setting also used 28.1% fewer output tokens.</p>
 <p>The open-book legal score went from 1.33 to 7.50. VAI could now put together a recognisable plan for the giỗ. On GPQA it answered 13 of the 14 questions it finished correctly. The other six came back blank.</p>
 <p>I opened one of those six and counted the phrase <code>double bond is between C1</code> 290 times.</p>
 <p>Section 4.2 of the paper describes a training penalty for repeating five-token sequences. My quick count split words on whitespace, so I can’t reproduce their exact calculation. Still, there’s quite a distance between discouraging repeated wording during training and getting a model to decide it’s done.</p>
@@ -1732,55 +1747,49 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                     <table>
                         <thead>
                             <tr>
-                                <th>Shared hard GPQA item</th>
-                                <th>VAI-1.3 (<code>freq=0</code>)</th>
+                                <th>Question VAI left blank</th>
                                 <th>Nemotron 3 Super</th>
-                                <th class="num">Peak 40-char repeat (VAI vs Nemo)</th>
+                                <th class="num">Top repeat: VAI vs Nemotron</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
                                 <td>Question 2</td>
-                                <td>32K, empty</td>
-                                <td>Correct (13,683 tok)</td>
+                                <td>Correct (13,683 tokens)</td>
                                 <td class="num">484 vs 9</td>
                             </tr>
                             <tr>
                                 <td>Question 9</td>
-                                <td>32K, empty</td>
-                                <td>Wrong (26,733 tok)</td>
+                                <td>Wrong (26,733 tokens)</td>
                                 <td class="num">48 vs 14</td>
                             </tr>
                             <tr>
                                 <td>Question 11</td>
-                                <td>32K, empty</td>
-                                <td>Wrong (16,140 tok)</td>
+                                <td>Wrong (16,140 tokens)</td>
                                 <td class="num">112 vs 22</td>
                             </tr>
                             <tr>
                                 <td>Question 13</td>
-                                <td>32K, empty</td>
                                 <td>32K, empty</td>
                                 <td class="num">211 vs 16</td>
                             </tr>
                             <tr>
                                 <td>Question 16</td>
                                 <td>32K, empty</td>
-                                <td>32K, empty</td>
                                 <td class="num">60 vs 25</td>
                             </tr>
                             <tr>
                                 <td>Question 19</td>
-                                <td>32K, empty</td>
                                 <td>32K, empty</td>
                                 <td class="num">77 vs 31</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">VAI, with <code>frequency_penalty</code> set to 0, spent all 32K tokens on each of these and returned an empty answer. The last column counts how many times each model’s most repeated 40-character passage appears in its output.</p>
 </details>
 <p>Nemotron even edged out VAI on the giỗ, 4.67 to 4.50. Then I read what it wanted me to send to my relatives. A few excerpts from its replies follow.</p>
-                <pre>Thứ trong tuần: Thứ Bảy (Friday)
+                <pre lang="vi">Thứ trong tuần: Thứ Bảy (Friday)
 
 ... chuẩn bị květ vàPhiêu.
 Vui lòng bestät nhận và nếu có thắc mắc gì, cứ nhắn trong nhóm ...
@@ -1793,7 +1802,7 @@ Con út (bạn) ở Hà Nội có thể về cualquier ngày - không có ràng 
 
 <h3>Did the buffalo go out yesterday?</h3>
 <p>I called the next test <em>Tiếng vùng miền</em>. Each situation comes in two versions, one in standard Vietnamese and one in regional speech. Here’s one from Nghệ An.</p>
-                <blockquote>
+                <blockquote lang="vi">
                     "Bựa ni thứ Tư. Mạ hỏi: 'Mi chộ con tru sổng bữa mô?' Tui thưa: 'Hôm kia con chộ hắn ngoài đồng. Hôm
                     qua con nỏ chộ, chớ con có nói hắn nỏ ra đồng mô!' Sáng ni cha mới dắt được hắn về."
                 </blockquote>
@@ -2474,15 +2483,15 @@ Chỉ trả lời bằng một mảng JSON gồm đúng ba số nguyên theo th�
 </details>
 
 </details>
-<details class="bill"><summary>Cost per task · regional and standard Vietnamese</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Tiếng vùng miền · regional</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>50</td><td>6.42 ₫</td><td>321.03 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>4K</td><td>50</td><td>$0.000574</td><td>$0.028682</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>50</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>50</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Tiếng vùng miền · standard</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>50</td><td>4.19 ₫</td><td>209.34 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>4K</td><td>50</td><td>$0.000335</td><td>$0.016764</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>50</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>50</td><td>Included</td><td>Included</td></tr></tbody></table></div></details>
+<details class="bill"><summary>Cost per task · regional and standard Vietnamese</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Tiếng vùng miền · regional</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>50</td><td>6.42 ₫</td><td>321.03 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>4K</td><td>50</td><td>$0.000574</td><td>$0.028682</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>50</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>50</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Tiếng vùng miền · standard</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>50</td><td>4.19 ₫</td><td>209.34 ₫</td></tr><tr><td>Nemotron 3 Super</td><td>4K</td><td>50</td><td>$0.000335</td><td>$0.016764</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>50</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>50</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div></details>
 <details><summary>Scores for each of the five regions</summary>
 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Region (10 local each)</th>
+                                <th>Region (10 regional prompts each)</th>
                                 <th class="num">Luna</th>
-                                <th class="num">Haiku*</th>
+                                <th class="num">Haiku</th>
                                 <th class="num">VAI-1.3</th>
                                 <th class="num">Nemotron</th>
                             </tr>
@@ -2524,7 +2533,7 @@ Chỉ trả lời bằng một mảng JSON gồm đúng ba số nguyên theo th�
                                 <td class="num">30%</td>
                             </tr>
                             <tr class="row-highlight">
-                                <td><strong>Average (50 regional)</strong></td>
+                                <td><strong>All 50 regional prompts</strong></td>
                                 <td class="num"><strong>100%</strong></td>
                                 <td class="num"><strong>88%</strong></td>
                                 <td class="num"><strong>76%</strong></td>
@@ -2818,106 +2827,98 @@ Trả lời đúng thứ tự bằng một mảng JSON gồm 4 số nguyên, kh�
 </details>
 
 </details>
-<details class="bill"><summary>Cost per task · Hard 20 at 4K and 16K, plus bonus puzzles</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Hard 20 · 4K</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>40</td><td>12.80 ₫</td><td>512.17 ₫</td></tr><tr><td>Mistral 5 Nano</td><td>4K</td><td>40</td><td>$0.000387</td><td>$0.015486</td></tr><tr><td>Qwen4 35B</td><td>4K</td><td>40</td><td>$0.000313</td><td>$0.012521</td></tr><tr><td>DaisyRose 27B</td><td>4K</td><td>40</td><td>$0.008202</td><td>$0.328088</td></tr><tr><td>Ling 3.2 Air</td><td>4K</td><td>40</td><td>$0.003862</td><td>$0.154478</td></tr><tr><td>Bonsai 2 27B</td><td>4K</td><td>40</td><td>$0.001857</td><td>$0.074276</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>40</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>40</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Bonus puzzles</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>GPT-6 Luna</td><td>4K</td><td>10</td><td>Included</td><td>Included</td></tr><tr><td>GPT-6 Luna</td><td>16K</td><td>10</td><td>Included</td><td>Included</td></tr></tbody></table></div><h4>Hard 20 · 16K</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>16K</td><td>40</td><td>34.79 ₫</td><td>1,391.80 ₫</td></tr><tr><td>Mistral 5 Nano</td><td>16K</td><td>40</td><td>$0.000715</td><td>$0.028602</td></tr><tr><td>Qwen4 35B</td><td>16K</td><td>40</td><td>$0.000557</td><td>$0.022295</td></tr><tr><td>DaisyRose 27B</td><td>16K</td><td>40</td><td>$0.023360</td><td>$0.934385</td></tr><tr><td>Ling 3.2 Air</td><td>16K</td><td>40</td><td>$0.013539</td><td>$0.541568</td></tr><tr><td>Bonsai 2 27B</td><td>Partial</td><td>22</td><td>$0.005685</td><td>$0.125075</td></tr><tr><td>GPT-6 Luna</td><td>16K</td><td>40</td><td>Included</td><td>Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K</td><td>40</td><td>Included</td><td>Included</td></tr></tbody></table></div></details>
+<details class="bill"><summary>Cost per task · Hard 20 at 4K and 16K, plus bonus puzzles</summary><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Hard 20 · 4K</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>4K</td><td>40</td><td>12.80 ₫</td><td>512.17 ₫</td></tr><tr><td>Mistral 5 Nano</td><td>4K</td><td>40</td><td>$0.000387</td><td>$0.015486</td></tr><tr><td>Qwen4 35B</td><td>4K</td><td>40</td><td>$0.000313</td><td>$0.012521</td></tr><tr><td>DaisyRose 27B</td><td>4K</td><td>40</td><td>$0.008202</td><td>$0.328088</td></tr><tr><td>Ling 3.2 Air</td><td>4K</td><td>40</td><td>$0.003862</td><td>$0.154478</td></tr><tr><td>Bonsai 2 27B</td><td>4K</td><td>40</td><td>$0.001857</td><td>$0.074276</td></tr><tr><td>GPT-6 Luna</td><td>4K</td><td>40</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>4K</td><td>40</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Bonus puzzles</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>GPT-6 Luna</td><td>4K</td><td>10</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>GPT-6 Luna</td><td>16K</td><td>10</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div><h4>Hard 20 · 16K</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>16K</td><td>40</td><td>34.79 ₫</td><td>1,391.80 ₫</td></tr><tr><td>Mistral 5 Nano</td><td>16K</td><td>40</td><td>$0.000715</td><td>$0.028602</td></tr><tr><td>Qwen4 35B</td><td>16K</td><td>40</td><td>$0.000557</td><td>$0.022295</td></tr><tr><td>DaisyRose 27B</td><td>16K</td><td>40</td><td>$0.023360</td><td>$0.934385</td></tr><tr><td>Ling 3.2 Air</td><td>16K</td><td>40</td><td>$0.013539</td><td>$0.541568</td></tr><tr><td>Bonsai 2 27B</td><td>Partial</td><td>22</td><td>$0.005685</td><td>$0.125075</td></tr><tr><td>GPT-6 Luna</td><td>16K</td><td>40</td><td class="incl">Included</td><td class="incl">Included</td></tr><tr><td>Claude Haiku 5.5</td><td>16K</td><td>40</td><td class="incl">Included</td><td class="incl">Included</td></tr></tbody></table></div></details>
 <details><summary>Hard 20 · scores, cutoffs, output tokens and costs</summary>
 <div class="table-wrap">
-                    <table>
+                    <table class="dense">
                         <thead>
                             <tr>
-                                <th>Model (Hard 20 at 16K)</th>
-                                <th class="num">n</th>
-                                <th class="num">4K -> 16K</th>
-                                <th class="num">Reg / Std</th>
-                                <th class="num">Caps</th>
-                                <th class="num">Non-empty</th>
-                                <th class="num">Output tok</th>
-                                <th class="num">Cost</th>
+                                <th>Model</th>
+                                <th class="num">Correct, 4K&nbsp;→&nbsp;16K</th>
+                                <th class="num">Regional&nbsp;/ standard, 16K</th>
+                                <th class="num">Hit the cap, 4K&nbsp;→&nbsp;16K</th>
+                                <th class="num">Right when it answered, 16K</th>
+                                <th class="num">Output tokens, 16K</th>
+                                <th class="num">Cost, 16K</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td>GPT-6 Luna</td>
-                                <td class="num">40</td>
-                                <td class="num">39 -> <strong>40</strong></td>
+                                <td>GPT-6&nbsp;Luna</td>
+                                <td class="num">39 → <strong>40</strong></td>
                                 <td class="num">20 / 20</td>
-                                <td class="num">1 -> 0</td>
+                                <td class="num">1 → 0</td>
                                 <td class="num">40/40 (100%)</td>
                                 <td class="num">23,404</td>
-                                <td class="num">sub</td>
+                                <td class="num">Included</td>
                             </tr>
                             <tr>
-                                <td>Mistral 5 Nano</td>
-                                <td class="num">40</td>
-                                <td class="num">29 -> <strong>36</strong></td>
+                                <td>Mistral&nbsp;5&nbsp;Nano</td>
+                                <td class="num">29 → <strong>36</strong></td>
                                 <td class="num">19 / 17</td>
-                                <td class="num">11 -> 2</td>
-                                <td class="num">36/38 (94.7%)</td>
+                                <td class="num">11 → 2</td>
+                                <td class="num">36/38 (95%)</td>
                                 <td class="num">187,566</td>
                                 <td class="num">$0.029</td>
                             </tr>
                             <tr>
-                                <td>Qwen4 35B-A3B</td>
-                                <td class="num">40</td>
-                                <td class="num">25 -> <strong>33</strong></td>
+                                <td>Qwen4&nbsp;35B&#8209;A3B</td>
+                                <td class="num">25 → <strong>33</strong></td>
                                 <td class="num">17 / 16</td>
-                                <td class="num">12 -> 3</td>
-                                <td class="num">33/37 (89.2%)</td>
+                                <td class="num">12 → 3</td>
+                                <td class="num">33/37 (89%)</td>
                                 <td class="num">151,293</td>
                                 <td class="num">$0.022</td>
                             </tr>
                             <tr>
-                                <td>DaisyRose 27B</td>
-                                <td class="num">40</td>
-                                <td class="num">13 -> <strong>30</strong></td>
+                                <td>DaisyRose&nbsp;27B</td>
+                                <td class="num">13 → <strong>30</strong></td>
                                 <td class="num">15 / 15</td>
-                                <td class="num">27 -> 9</td>
-                                <td class="num">30/31 (96.8%)</td>
+                                <td class="num">27 → 9</td>
+                                <td class="num">30/31 (97%)</td>
                                 <td class="num">372,969</td>
                                 <td class="num">$0.934</td>
                             </tr>
                             <tr>
-                                <td>Claude Haiku 5.5</td>
-                                <td class="num">40</td>
-                                <td class="num">28 -> <strong>30</strong></td>
+                                <td>Claude&nbsp;Haiku&nbsp;5.5</td>
+                                <td class="num">28 → <strong>30</strong></td>
                                 <td class="num">15 / 15</td>
-                                <td class="num">1 -> 0</td>
-                                <td class="num">30/40 (75.0%)</td>
+                                <td class="num">1 → 0</td>
+                                <td class="num">30/40 (75%)</td>
                                 <td class="num">56,254</td>
-                                <td class="num">sub</td>
+                                <td class="num">Included</td>
                             </tr>
                             <tr class="row-highlight">
-                                <td><strong>VAI-1.3 (freq=0)</strong></td>
-                                <td class="num"><strong>40</strong></td>
-                                <td class="num">12 -> <strong>20</strong></td>
+                                <td><strong>VAI&#8209;1.3&nbsp;(freq&nbsp;0)</strong></td>
+                                <td class="num">12 → <strong>20</strong></td>
                                 <td class="num">9 / 11</td>
-                                <td class="num">27 -> 19</td>
-                                <td class="num"><strong>20/21 (95.2%)</strong></td>
+                                <td class="num">27 → 19</td>
+                                <td class="num"><strong>20/21 (95%)</strong></td>
                                 <td class="num">384,664</td>
-                                <td class="num">1,391.80 ₫ (Dec 18)</td>
+                                <td class="num">1,391.80 ₫</td>
                             </tr>
                             <tr>
-                                <td>Ling 3.2 Air</td>
-                                <td class="num">40</td>
-                                <td class="num">4 -> <strong>5</strong></td>
+                                <td>Ling&nbsp;3.2&nbsp;Air</td>
+                                <td class="num">4 → <strong>5</strong></td>
                                 <td class="num">2 / 3</td>
-                                <td class="num">35 -> 32</td>
-                                <td class="num">5/10 (50.0%)</td>
+                                <td class="num">35 → 32</td>
+                                <td class="num">5/10 (50%)</td>
                                 <td class="num">536,663</td>
                                 <td class="num">$0.542</td>
                             </tr>
                             <tr class="row-muted">
-                                <td>Bonsai 2 27B (partial)</td>
-                                <td class="num">22</td>
-                                <td class="num">5 -> 8</td>
+                                <td>Bonsai&nbsp;2&nbsp;27B (partial)</td>
+                                <td class="num">5 → 8</td>
                                 <td class="num">4 / 4</td>
-                                <td class="num">17 -> 13</td>
-                                <td class="num">8/9 (88.9%)</td>
+                                <td class="num">17 → 13</td>
+                                <td class="num">8/9 (89%)</td>
                                 <td class="num">249,342</td>
                                 <td class="num">$0.125</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+<p class="table-note">Each model got 40 prompts: the 20 pairs in regional and standard wording. Bonsai finished only 22 at 16K, and its row covers those 22. “Hit the cap” counts replies that ran out of tokens. “Right when it answered” leaves out blank replies. VAI ran with <code>frequency_penalty</code> set to 0 and is costed at December 18 prices. “Included” means my subscription covered the calls.</p>
 </details>
 <p>Luna got 40/40. On a separate set of five bonus pairs it managed 6/10, including a fruit seller puzzle where it found seven possible combinations. Enumerating them gave me six. By then I was checking my own answers too. Earlier, I’d marked Luna wrong for saying twelve days after Tuesday was Sunday. It is Sunday.</p>
 <p>VAI went from 12 to 20 correct. At 16K it got 20 of its 21 nonempty answers right. It’s tempting to quote that as 95% accuracy. If I’m the person waiting for an answer, though, I still have 19 blank messages sitting in my inbox.</p>
@@ -2932,7 +2933,7 @@ Trả lời đúng thứ tự bằng một mảng JSON gồm 4 số nguyên, kh�
 <p>I’d happily try VAI again on regional Vietnamese. The gap on those 34 new questions convinced me there’s something worth investigating in Viettel’s adaptation. I’d send <code>frequency_penalty: 0</code>, keep track of how often I got an answer back and ask Viettel to publish the settings behind the endpoint.</p>
 <p>And if I were putting together a test for the next release, I’d start with the multiplication table. It’s cheap, I know all the answers, and I don’t have to look up what day of the week it is.</p>
 
-<h3 id="missing-151">December 18, afternoon · Where did those 151 tokens go?</h3>
+<h3 id="missing-151">Postscript · December 18, afternoon · Where did those 151 tokens go?</h3>
 <p>I’d just finished writing that last paragraph. Naturally, I ran the multiplication table again.</p>
 <p>Yesterday the API counted 304 input tokens. Today it counted 153. Same request, same model ID. I pulled up the calcium question. Yesterday, 458. Today, 307.</p>
 <p><strong>Hang on. That’s 151 again.</strong></p>
