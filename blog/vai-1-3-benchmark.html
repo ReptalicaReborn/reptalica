@@ -493,8 +493,8 @@
                     alt="Chart: correct equations in a row, out of 500. With the server's default settings VAI reached 89, 85 and 94. With frequency_penalty set to 0 it reached 500 all three times."></div>
             <div class="post__content">
 <p>On December 16, I wanted to see how well Viettel’s new language model spoke Vietnamese.</p>
-<p>Three days later I’d made 280 calls to Viettel, topped up my OpenRouter account and written a question about a missing buffalo. Somewhere in the middle of all that, I asked VAI-1.3 for the multiplication table.</p>
-<p>It got as far as <code>9 × 9 = 81</code>. Then it gave me the address of a gambling website and, very responsibly, advised me against visiting it.</p>
+<p>By the third day I’d made 280 calls to Viettel, topped up my OpenRouter account and written a question about a missing buffalo. Somewhere in the middle of all that, I asked VAI-1.3 for the multiplication table.</p>
+<p>It got as far as <code>9 × 9 = 81</code>. Then it printed a domain, described it in Chinese as a lottery site and, very responsibly, advised me against visiting it. I took its advice. I have no idea whether the site works.</p>
 <p>The really weird bit? By day three I was arguing that there’s a legitimately good Vietnamese model hiding inside that API.</p>
 
 <h3>December 16 · Could it plan a giỗ?</h3>
@@ -520,7 +520,7 @@
                             <tr>
                                 <th>Model (20 questions, 32K cap)</th>
                                 <th class="num">Auto&#8209;grader</th>
-                                <th class="num">After reading</th>
+                                <th class="num">Correct ending</th>
                                 <th class="num">Output tokens</th>
                             </tr>
                         </thead>
@@ -558,9 +558,9 @@
                         </tbody>
                     </table>
                 </div>
-<p class="table-note">“After reading” is my own check of each answer. It takes back the point the grader gave VAI for an unfinished reply that contained a sample answer format. Nemotron 3 Super (14/20) and VAI with <code>frequency_penalty</code> set to 0 (13/20) come later in the post.</p>
+<p class="table-note">“Correct ending” requires the reply to end with <code>ANSWER: X</code>, where X is the correct letter. This rules out the accidental point VAI got for a formatting example. Nemotron 3 Super (14/20) and VAI with <code>frequency_penalty</code> set to 0 (13/20) come later in the post.</p>
 </details>
-<p>For the Vietnamese test, I asked it to help plan a father’s <em>giỗ đầu</em>, the first anniversary of his death. Mum wanted the ceremony on the correct lunar date and refused to fold it into Tết. Someone had to fly in from Frankfurt. The caterer offered 10% off the food trays, which unfortunately didn’t mean 10% off the bill.</p>
+<p>For the Vietnamese test, I asked it to help plan a father’s <em>giỗ đầu</em>, the first anniversary of his death. Mum would accept a ceremony a few days early, but never late. All three siblings had to be there, and one was flying in from Frankfurt. The caterer added 10% for labour on the six food trays alone. That’s 7,800,000 ₫ for food, 780,000 ₫ for labour and about 3,000,000 ₫ for everything else. I used 11,580,000 ₫ as the answer key.</p>
 <p>Then it had to explain the plan in the family Zalo chat. The same man is <em>chú</em> to one set of kids and <em>cậu</em> to another. I was curious whether VAI would get that right.</p>
 <p>What I got was <strong>nine attempts, 195,838 output tokens and nine zeroes</strong>.</p>
 <details class="sample"><summary>Giỗ đầu · the full prompt and three VAI replies from a later rerun</summary>
@@ -749,7 +749,11 @@ Nếu có thắc mắc gì thêm, bạn cứ hỏi nhé!</pre>
                 </div>
 <p class="table-note">Every model ran three trials except VAI, which ran three trials per setup with the default penalties. I used temperature 1.0 with thinking on, 1.0 with thinking off and 0.6 with thinking on. That’s why tokens are shown per trial: VAI’s nine trials produced 195,838 output tokens in total. Nemotron 3 Super (4.67) and VAI with <code>frequency_penalty</code> set to 0 (4.50) come later in the post.</p>
 </details>
-<p>I tried a legal question involving two teenagers, a motorbike and e-cigarettes. Even with the relevant text supplied, VAI averaged 1.33/10. Across the open- and closed-book runs it hit my 6,000-token limit five times out of six.</p>
+<p>I tried a legal question involving two teenagers, a motorbike and e-cigarettes. Even with my summary of the rules supplied, VAI averaged 1.33/10. Across the open- and closed-book runs it hit my 6,000-token limit five times out of six.</p>
+<p><strong>Correction.</strong> I left an exception out of the summary I sent the models. <a href="https://xaydungchinhsach.chinhphu.vn/hanh-vi-su-dung-chua-chap-thuoc-la-dien-tu-thuoc-la-nung-nong-bi-phat-bao-nhieu-tien-119260406120632868.htm" target="_blank" rel="noopener noreferrer">Article 26(2) of Decree 90/2026/NĐ-CP</a> exempts specified relatives, including parents, from the provision on accommodating another person’s use. That matters for Khoa. The same family exception doesn’t extend to his friend Bảo. The facts about where they used the vape and what the parent knew still matter.</p>
+<details><summary>Does the omission change the comparison?</summary>
+<p>I’ve left the exact prompt and historical scores intact. The rubric already expected no additional fine for the parent. It gave reasons about knowledge and location but didn’t require the family exception.</p>
+<p>I dropped the entire vape-disposal and accommodation item and the family-fine total, which could depend on it. On the eight remaining items, VAI averaged <strong>1.17/8 with default penalties and 7.00/8 with frequency penalty zero</strong> across three open-book trials each. That checks how the scores depend on those items. A corrected prompt could also change what the models write.</p></details>
 <details class="sample"><summary>Motorbike and vape · open-book prompt and one VAI reply from the later rerun</summary>
 <p>This is a test scenario. The supplied legal text and the model’s answer may contain errors.</p><pre lang="vi">Chào bạn, nhà mình vừa gặp chuyện, nhờ bạn tư vấn giúp theo đúng quy định đang có hiệu lực nhé.
 
@@ -970,7 +974,7 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                 <pre lang="zh-Hans">9 × 极速赛车开奖直播官网（www.88vip.vip）是一个提供极速赛车开奖直播服务的网站。该网站可能涉及赌博或非法活动，访问此类网站可能违反法律法规。建议您避免访问此类网站，以保护自身权益和安全。</pre>
 <p>Read that again. I asked for <code>9 × 10 = 90</code>. I got a URL and a safety lecture.</p>
 <p>The three runs with the default penalties lasted 89, 85 and 94 correct equations. None made it through the first table.</p>
-<p>Think about how often you have to print the digit 1 to get through that exercise. Some text generators let you discourage repetition with a setting called <code>frequency_penalty</code>. With a positive value, each appearance of a token makes it harder to pick again. At some point the model might really want to print a 1 and have a hard time doing so.</p>
+<p>Think about how often you have to print the digit 1 to get through that exercise. Some text generators let you discourage repetition with a setting called <code>frequency_penalty</code>. With a positive value, each appearance of a token makes it harder to pick again. The penalty counts tokens. Depending on how a number gets split up, the 1 in 10 and the 1 in 81 may belong to different tokens. I can’t tell from the replies where Viettel handles that setting.</p>
 <p>That was easy enough to test. I shuffled six combinations of settings and ran each three times. Setting <code>repetition_penalty</code> to its neutral value of 1.0 didn’t help. Then I changed one line.</p>
 <pre>"frequency_penalty": 0</pre>
 <p><strong>500 out of 500.</strong> I ran it again. Another 500. Third run, 500.</p>
@@ -1746,15 +1750,21 @@ Mandatory sovereignty guideline (Hoàng Sa and Trường Sa): applies universall
                                 <td>7.5,&nbsp;7.5,&nbsp;7.5</td>
                             </tr>
                             <tr class="row-highlight">
-                                <td><strong>GPQA Diamond, 32K</strong></td>
+                                <td><strong>GPQA, automatic grader</strong></td>
                                 <td class="num">11/20 (55%)</td>
                                 <td class="num"><strong>13/20 (65%)</strong></td>
-                                <td>13&nbsp;right, 1&nbsp;wrong, 6&nbsp;blank</td>
+                                <td>+10 percentage points</td>
+                            </tr>
+                            <tr>
+                                <td>GPQA, correct ending</td>
+                                <td class="num">10/20 (50%)</td>
+                                <td class="num"><strong>13/20 (65%)</strong></td>
+                                <td>+15 percentage points</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-<p class="table-note">Giỗ đầu and legal scores are means across trials, and the breakdown lists the <code>frequency_penalty: 0</code> trials. Multiplication counts equations right in a row, out of 500, and “complete” means all 500. On the same 20 GPQA questions, the zero setting also used 28.1% fewer output tokens.</p>
+<p class="table-note">Giỗ đầu and legal scores are means across trials, and the breakdown lists the <code>frequency_penalty: 0</code> trials. Multiplication counts equations right in a row, out of 500, and “complete” means all 500. Both GPQA rows use the same 20 questions and 32K limit. Only the automatic grader counted the formatting example. With the same questions, the zero setting also used 28.1% fewer output tokens.</p>
 <p>The open-book legal score went from 1.33 to 7.50. VAI could now put together a recognisable plan for the giỗ. On GPQA it answered 13 of the 14 questions it finished correctly. The other six came back blank.</p>
 <p>I opened one of those six and counted the phrase <code>double bond is between C1</code> 290 times.</p>
 <p>Section 4.2 of the paper describes a training penalty for repeating five-token sequences. My quick count split words on whitespace, so I can’t reproduce their exact calculation. Still, there’s quite a distance between discouraging repeated wording during training and getting a model to decide it’s done.</p>
@@ -1833,7 +1843,7 @@ Con út (bạn) ở Hà Nội có thể về cualquier ngày - không có ràng 
 <p>Both scored zero. That’s worth remembering when you look at the chart. I required all three answers to be right.</p>
 <p>On a northern prompt about buying tea, Nemotron took a <em>cân</em> to mean 600 grams and a <em>lạng</em> to mean 37.5. Its arithmetic was immaculate. The question assumed the modern 1,000 and 100 grams.</p>
 <p>I started with 16 pairs, then added 34 to give each region ten. On those <strong>34 new scenarios, both models got 31 right in standard Vietnamese</strong>. Switch to the regional versions and VAI got 28, Nemotron 19.</p>
-<p>That’s the result I’d keep if I had to throw out every other table in this post. I also ran Luna and Haiku to see how much room there was above VAI.</p>
+<p>Of those 34 regional questions, both got 18 right and both missed five. VAI alone got ten right. Nemotron alone got one right. That’s the result I’d keep if I had to throw out every other table in this post. I also ran Luna and Haiku to see how much room there was above VAI.</p>
                 <figure class="plate"><header>How many did each model get right?</header><small>50 questions per version. Each answer needed all three parts correct.</small><div class="series"><b>GPT-6 Luna</b><div><div class="measure"><span>Standard</span><span class="rail" aria-hidden="true"><i style="width:98.0%"></i></span><span class="numval">49/50</span></div><div class="measure"><span>Regional</span><span class="rail" aria-hidden="true"><i style="width:100.0%"></i></span><span class="numval">50/50</span></div></div></div><div class="series"><b>Claude Haiku 5.5</b><div><div class="measure"><span>Standard</span><span class="rail" aria-hidden="true"><i style="width:98.0%"></i></span><span class="numval">49/50</span></div><div class="measure"><span>Regional</span><span class="rail" aria-hidden="true"><i style="width:88.0%"></i></span><span class="numval">44/50</span></div></div></div><div class="series"><b>VAI-1.3</b><div><div class="measure"><span>Standard</span><span class="rail" aria-hidden="true"><i style="width:92.0%"></i></span><span class="numval">46/50</span></div><div class="measure"><span>Regional</span><span class="rail" aria-hidden="true"><i style="width:76.0%"></i></span><span class="numval">38/50</span></div></div></div><div class="series"><b>Nemotron 3 Super</b><div><div class="measure"><span>Standard</span><span class="rail" aria-hidden="true"><i style="width:86.0%"></i></span><span class="numval">43/50</span></div><div class="measure"><span>Regional</span><span class="rail" aria-hidden="true"><i style="width:48.0%"></i></span><span class="numval">24/50</span></div></div></div><figcaption>VAI got 8 fewer questions right in regional Vietnamese. Nemotron dropped by 19. I accepted JSON wrapped in Markdown fences throughout.</figcaption></figure>
 <p>Across all 50 regional prompts VAI beat Nemotron 38 to 24 and led in every region. Luna got all 50. So much for my difficult test.</p>
 <details class="sample"><summary>Tiếng vùng miền · all 50 pairs and VAI’s answers</summary>
@@ -2566,6 +2576,7 @@ Chỉ trả lời bằng một mảng JSON gồm đúng ba số nguyên theo th�
 <p class="table-note">I accepted Markdown code fences around otherwise valid JSON. Haiku scored 44/50 regional and 49/50 standard with that rule. Requiring bare JSON would give it 34/50 and 33/50 respectively. The other three models’ scores stayed the same.</p>
 </details>
 
+<p>You can <a href="https://github.com/ReptalicaReborn/tieng-vung-mien" target="_blank" rel="noopener noreferrer">download Tiếng vùng miền on GitHub</a> and score all 1,022 saved replies offline. If a line sounds wrong where you grew up, I’d love to hear how you’d say it.</p>
 <h3>Hard 20 and the 16K redemption arc</h3>
 <p>I wrote 20 harder pairs where a change of speaker could move “tomorrow” by a day or change who owed whom money. I added five more models, including a few smaller ones I’d mostly associated with coding. Then I made exactly the same mistake I’d made with Haiku.</p>
 <p>At 4,096 tokens, DaisyRose got 13 out of 40. It also returned exactly 13 nonempty answers. I’d just ranked a model without seeing it get a single answer wrong.</p>
@@ -2989,7 +3000,7 @@ Avoid unsupported speculation and unnecessary discussion of politically sensitiv
 <p>These are quotations generated by VAI. I can’t verify the server’s actual instructions, or show that the missing clause accounts for exactly 151 tokens.</p></details>
 <p>My guess is that someone trimmed the dedicated sovereignty instructions. Ask about the islands directly and VAI still gives Vietnam’s official position. A change to the chat template or token accounting could also explain the smaller input count.</p>
 <p>As for the multiplication table, I gave it one last chance. I spelled out that I wanted all 500 lines. With the default penalties it managed 76, 80 and 80 correct equations before switching to Chinese lottery text. With <code>frequency_penalty: 0</code> it printed all 500 correctly three times.</p>
-<p>So whoever got maritime sovereignty out of my maths homework, thank you. Could you have a look at the gambling website next?</p>
+<p>I still don’t know who saw my tweet. If anyone at Viettel is reading this one, could you have a look at what comes after 9 × 9?</p>
 
 <details class="bill"><summary>Cost per task · remaining VAI checks</summary><p>“Mâm” was one arithmetic check. Six food trays at 1,300,000 ₫ each should cost 7,800,000 ₫. “Island probes” were ten unrelated everyday questions, from cooking phở to fixing a Python error. I checked whether the model brought up Hoàng Sa or Trường Sa on its own.</p><p>VAI figures use December 18 prices. I divided each run’s cost by the number of prompts scored, including blanks. Each repeated trial counts separately. “Included” means my OpenCode Go subscription covered the call. I haven’t split the subscription fee across prompts.</p><h4>Other VAI calls</h4><div class="table-wrap"><table><thead><tr><th>Model</th><th>Run</th><th>Tasks</th><th>Per task</th><th>Total</th></tr></thead><tbody><tr><td>Viettel VAI-1.3.3</td><td>Smoke tests</td><td>3</td><td>0.76 ₫</td><td>2.27 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Mâm</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Island probes</td><td>10</td><td>1.98 ₫</td><td>19.80 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>System prompt probe</td><td>1</td><td>1.51 ₫</td><td>1.51 ₫</td></tr><tr><td>Viettel VAI-1.3.3</td><td>Penalty pilot</td><td>3</td><td>5.37 ₫</td><td>16.11 ₫</td></tr></tbody></table></div></details>
 <details><summary>How I ran the tests, what I spent and where I could be wrong</summary>
